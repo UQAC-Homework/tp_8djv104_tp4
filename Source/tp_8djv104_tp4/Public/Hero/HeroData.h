@@ -12,10 +12,10 @@ class TP_8DJV104_TP4_API UHeroData : public UPrimaryDataAsset
 
 public:
 	/// Pawn used when spawning this hero
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<APawn> PawnClass;
 
 	/// Name to display for this hero
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FText DisplayName;
 };
