@@ -9,7 +9,8 @@ UCLASS()
 class TP_8DJV104_TP4_API UHeroData : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
-	
+
+public:
 	/// Pawn used when spawning this hero
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<APawn> PawnClass;
