@@ -14,10 +14,10 @@ struct FHeroRowData : public FTableRowBase
 
 public:
 	/// Tag used to represent this hero
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FGameplayTag Tag;
 
 	/// Data of this hero
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSoftObjectPtr<UHeroData> Data;
 };
