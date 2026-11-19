@@ -1,16 +1,18 @@
 #include "Widgets/MainMenuWidget.h"
 
+#include "Kismet/GameplayStatics.h"
+
 void UMainMenuWidget::HostGame(const TSoftObjectPtr<UWorld> Level) const
 {
 	const auto World = GetWorld();
 	check(World);
 
-	const FName LevelName = FName(*FPackageName::ObjectPathToPackageName(Level.ToString()));
-
-	FString Cmd = LevelName.ToString();
-	Cmd += FString("?listen");
-
-	World->ServerTravel(Cmd);
+	UGameplayStatics::OpenLevelBySoftObjectPtr(
+		World,
+		Level,
+		true,
+		"listen"
+	);
 }
 
 void UMainMenuWidget::JoinGame(const FString& Host) const
