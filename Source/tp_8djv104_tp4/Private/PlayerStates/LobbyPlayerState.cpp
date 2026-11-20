@@ -10,7 +10,16 @@ void ALobbyPlayerState::Server_SelectHero_Implementation(FGameplayTag Tag)
 	const auto GameMode = Cast<ALobbyGameMode>(World->GetAuthGameMode());
 
 	if (!GameMode)
+	{
+		UE_LOGF(
+			LogTemp,
+			Error,
+			"Player state '%ls' cannot be used outside of '%ls'.",
+			*ALobbyPlayerState::StaticClass()->GetName(),
+			*ALobbyGameMode::StaticClass()->GetName()
+		);
 		return;
+	}
 
 	if (!GameMode->IsHeroAllowed(Tag))
 	{

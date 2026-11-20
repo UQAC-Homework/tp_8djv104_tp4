@@ -4,10 +4,10 @@
 
 void ABaseHeroPlayerState::OnRep_HeroTag(const FGameplayTag Tag) const
 {
-	if (!OnHeroChangedEvent.IsBound())
+	if (!OnHeroChanged.IsBound())
 		return;
 
-	OnHeroChangedEvent.Broadcast(this, Tag);
+	OnHeroChanged.Broadcast(this, HeroTag);
 }
 
 void ABaseHeroPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -15,11 +15,6 @@ void ABaseHeroPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(ABaseHeroPlayerState, HeroTag);
-}
-
-ABaseHeroPlayerState::FOnHeroChanged& ABaseHeroPlayerState::OnHeroChanged()
-{
-	return OnHeroChangedEvent;
 }
 
 void ABaseHeroPlayerState::CopyProperties(APlayerState* PlayerState)
@@ -30,11 +25,14 @@ void ABaseHeroPlayerState::CopyProperties(APlayerState* PlayerState)
 
 	if (!HeroState)
 		return;
-	
+
 	HeroState->SetHero(HeroTag);
 }
 
 void ABaseHeroPlayerState::SetHero(const FGameplayTag Tag)
 {
 	HeroTag = Tag;
+
+	if (GetNetMode() != NM_DedicatedServer)
+		OnRep_HeroTag(HeroTag);
 }
