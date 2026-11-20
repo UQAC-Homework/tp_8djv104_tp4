@@ -29,6 +29,10 @@ class TP_8DJV104_TP4_API ABaseHeroPlayerState : public APlayerState
 public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+	/// Gets the tag of the current hero
+	UFUNCTION(BlueprintCallable, Category=Hero)
+	FGameplayTag GetHeroTag() const;
+
 	/// Checks if a hero was set
 	UFUNCTION(BlueprintCallable, Category=Hero)
 	bool HasHero() const;

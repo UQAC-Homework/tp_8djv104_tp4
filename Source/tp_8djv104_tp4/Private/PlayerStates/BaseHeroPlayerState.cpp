@@ -17,9 +17,14 @@ void ABaseHeroPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 	DOREPLIFETIME(ABaseHeroPlayerState, HeroTag);
 }
 
+FGameplayTag ABaseHeroPlayerState::GetHeroTag() const
+{
+	return HeroTag;
+}
+
 bool ABaseHeroPlayerState::HasHero() const
 {
-	return HeroTag.IsValid();
+	return GetHeroTag().IsValid();
 }
 
 void ABaseHeroPlayerState::CopyProperties(APlayerState* PlayerState)
