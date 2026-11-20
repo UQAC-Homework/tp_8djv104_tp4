@@ -5,7 +5,8 @@
 #include "GameFramework/PlayerState.h"
 #include "BaseHeroPlayerState.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroChanged, const ABaseHeroPlayerState*, PlayerState, FGameplayTag, NewHeroTag);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroChanged, const ABaseHeroPlayerState*, PlayerState, FGameplayTag,
+                                             NewHeroTag);
 
 /// State containing all information related to heroes
 UCLASS()
@@ -27,6 +28,10 @@ class TP_8DJV104_TP4_API ABaseHeroPlayerState : public APlayerState
 
 public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	/// Checks if a hero was set
+	UFUNCTION(BlueprintCallable, Category=Hero)
+	bool HasHero() const;
 
 protected:
 	virtual void CopyProperties(APlayerState* PlayerState) override;

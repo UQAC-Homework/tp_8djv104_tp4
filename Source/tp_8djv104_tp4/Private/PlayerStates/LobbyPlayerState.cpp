@@ -33,4 +33,5 @@ void ALobbyPlayerState::Server_SelectHero_Implementation(FGameplayTag Tag)
 	}
 
 	SetHero(Tag);
+	GameMode->TryStartGame();
 }
